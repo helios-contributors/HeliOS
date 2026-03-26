@@ -1,0 +1,94 @@
+# Calibrated from Jetson Orin Nano profiling (2026-03-11T14:50:44)
+# Device: NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super
+# Changes applied: 20
+# Source: results/jetson/model_profiles.json
+
+models:
+  fire:
+    heavy:
+      accuracy: 0.65
+      architecture: EfficientNet-B3
+      compute_gflops: 1.8
+      duration_s: 0.051
+      energy_wh: 1.15e-05
+      power_w: 0.81
+    light:
+      accuracy: 0.55
+      architecture: EfficientNet-B0
+      compute_gflops: 0.39
+      duration_s: 0.032
+      energy_wh: 7.1e-06
+      power_w: 0.8
+    standard:
+      accuracy: 0.6
+      architecture: EfficientNet-B2
+      compute_gflops: 1.0
+      duration_s: 0.045
+      energy_wh: 9.8e-06
+      power_w: 0.783
+  flood:
+    heavy:
+      accuracy: 0.68
+      architecture: EfficientNet-B3
+      compute_gflops: 1.8
+      duration_s: 0.051
+      energy_wh: 1.15e-05
+      power_w: 0.81
+    light:
+      accuracy: 0.58
+      architecture: EfficientNet-B0
+      compute_gflops: 0.39
+      duration_s: 0.032
+      energy_wh: 7.1e-06
+      power_w: 0.8
+    standard:
+      accuracy: 0.63
+      architecture: EfficientNet-B2
+      compute_gflops: 1.0
+      duration_s: 0.045
+      energy_wh: 9.8e-06
+      power_w: 0.783
+  monitor:
+    heavy:
+      accuracy: 0.75
+      architecture: EfficientNet-B3
+      compute_gflops: 1.8
+      duration_s: 0.051
+      energy_wh: 1.15e-05
+      power_w: 0.81
+    light:
+      accuracy: 0.65
+      architecture: EfficientNet-B0
+      compute_gflops: 0.39
+      duration_s: 0.032
+      energy_wh: 7.1e-06
+      power_w: 0.8
+    standard:
+      accuracy: 0.7
+      architecture: EfficientNet-B2
+      compute_gflops: 1.0
+      duration_s: 0.045
+      energy_wh: 9.8e-06
+      power_w: 0.783
+  ship:
+    heavy:
+      accuracy: 0.72
+      architecture: EfficientNet-B3
+      compute_gflops: 1.8
+      duration_s: 0.051
+      energy_wh: 1.15e-05
+      power_w: 0.81
+    light:
+      accuracy: 0.62
+      architecture: EfficientNet-B0
+      compute_gflops: 0.39
+      duration_s: 0.032
+      energy_wh: 7.1e-06
+      power_w: 0.8
+    standard:
+      accuracy: 0.68
+      architecture: EfficientNet-B2
+      compute_gflops: 1.0
+      duration_s: 0.045
+      energy_wh: 9.8e-06
+      power_w: 0.783

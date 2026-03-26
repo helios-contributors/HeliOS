@@ -1,0 +1,41 @@
+# Core scientific computing
+numpy>=1.24.0
+scipy>=1.10.0
+pandas>=2.0.0
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+plotly>=5.14.0
+
+# Orbital mechanics
+skyfield>=1.45
+sgp4>=2.21
+
+# Machine learning (CPU-only for embeddings)
+torch>=2.0.0
+torchvision>=0.15.0
+
+# AWS (S3 data streaming)
+boto3>=1.28.0
+
+# Image processing
+Pillow>=10.0.0
+
+# Machine learning utilities
+scikit-learn>=1.3.0
+
+# Utilities
+pyyaml>=6.0
+tqdm>=4.65.0
+joblib>=1.2.0
+h5py>=3.8.0
+networkx>=3.1
+
+# Testing
+pytest>=7.3.0
+pytest-cov>=4.1.0
+
+# Optional: Jupyter for notebooks
+jupyter>=1.0.0
+ipykernel>=6.23.0

@@ -1,0 +1,32 @@
+workload:
+  mode: synthetic
+  # 1.5 events/sat/s × 1.8 GFLOPs/image = 2.7G demand vs 2.0G budget → ~33% drop rate
+  # Same scarcity as 4-agent baseline, but market has only 2 WTP levels ($10 vs $2).
+  # Nexus advantage narrow: coarse price ladder, ISL arbitrage is main differentiator.
+  event_rate: 1.5
+  anomaly_fraction: 0.05  # Legacy (unused)
+
+  content_probabilities:
+    fire: 0.05
+    flood: 0.08
+    ship: 0.12
+    other_anomaly: 0.10
+
+  task_types:
+    - name: fire
+      target_event: fire
+      reward: 200           # WTP = P(fire) × reward = 0.05 × 200 = $10
+      base_value: 10.0
+
+    - name: monitor
+      target_event: other_anomaly
+      reward: 20            # WTP = P(other) × reward = 0.10 × 20 = $2
+      base_value: 2.0
+
+  # fMoW mode settings (only used when mode: fmow)
+  fmow:
+    embeddings_path: data/processed/embeddings/fmow_embeddings.h5
+    metadata_path: null
+    category_map_path: config/fmow_category_map.yaml
+    geo_enabled: false
+    geo_resolution_deg: 5.0

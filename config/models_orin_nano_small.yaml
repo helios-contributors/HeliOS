@@ -1,0 +1,94 @@
+# Multi-Model Framework — Jetson Orin Nano 8GB (40 TOPS), small-satellite platform.
+# Processor is identical to orin_nano; model latency and accuracy are unchanged.
+# This file exists so --hardware orin_nano_small loads Orin-Nano-calibrated model
+# timings rather than falling back to the AGX Orin defaults in models.yaml.
+
+models:
+  fire:
+    heavy:
+      accuracy: 0.92
+      architecture: EfficientNet-B3
+      compute_gflops: 1.8
+      duration_s: 15.0
+      energy_wh: 0.0083333
+      power_w: 2.0
+    light:
+      accuracy: 0.82
+      architecture: EfficientNet-B0
+      compute_gflops: 0.39
+      duration_s: 3.5
+      energy_wh: 0.0007778
+      power_w: 0.8
+    standard:
+      accuracy: 0.88
+      architecture: EfficientNet-B2
+      compute_gflops: 1.0
+      duration_s: 9.0
+      energy_wh: 0.0035
+      power_w: 1.4
+  flood:
+    heavy:
+      accuracy: 0.93
+      architecture: EfficientNet-B3
+      compute_gflops: 1.8
+      duration_s: 15.0
+      energy_wh: 0.0083333
+      power_w: 2.0
+    light:
+      accuracy: 0.84
+      architecture: EfficientNet-B0
+      compute_gflops: 0.39
+      duration_s: 3.5
+      energy_wh: 0.0007778
+      power_w: 0.8
+    standard:
+      accuracy: 0.89
+      architecture: EfficientNet-B2
+      compute_gflops: 1.0
+      duration_s: 9.0
+      energy_wh: 0.0035
+      power_w: 1.4
+  monitor:
+    heavy:
+      accuracy: 0.91
+      architecture: EfficientNet-B3
+      compute_gflops: 1.8
+      duration_s: 15.0
+      energy_wh: 0.0083333
+      power_w: 2.0
+    light:
+      accuracy: 0.83
+      architecture: EfficientNet-B0
+      compute_gflops: 0.39
+      duration_s: 3.5
+      energy_wh: 0.0007778
+      power_w: 0.8
+    standard:
+      accuracy: 0.87
+      architecture: EfficientNet-B2
+      compute_gflops: 1.0
+      duration_s: 9.0
+      energy_wh: 0.0035
+      power_w: 1.4
+  ship:
+    heavy:
+      accuracy: 0.94
+      architecture: EfficientNet-B3
+      compute_gflops: 1.8
+      duration_s: 15.0
+      energy_wh: 0.0083333
+      power_w: 2.0
+    light:
+      accuracy: 0.85
+      architecture: EfficientNet-B0
+      compute_gflops: 0.39
+      duration_s: 3.5
+      energy_wh: 0.0007778
+      power_w: 0.8
+    standard:
+      accuracy: 0.9
+      architecture: EfficientNet-B2
+      compute_gflops: 1.0
+      duration_s: 9.0
+      energy_wh: 0.0035
+      power_w: 1.4

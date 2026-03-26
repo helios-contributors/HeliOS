@@ -1,0 +1,53 @@
+workload:
+  mode: synthetic
+  # 3.0 events/sat/s × 1.8 GFLOPs/image = 5.4G demand vs 2.0G budget → ~63% drop rate
+  # 8 agents competing for each image; backbone cost amortized across 2× more buyers.
+  event_rate: 3.0
+  anomaly_fraction: 0.05  # Legacy (unused)
+
+  content_probabilities:
+    fire: 0.05
+    flood: 0.08
+    ship: 0.12
+    other_anomaly: 0.10
+
+  task_types:
+    - name: fire_hi
+      target_event: fire
+      reward: 240           # WTP = 0.05 × 240 = $12 (high-urgency fire response)
+      base_value: 12.0
+
+    - name: fire_lo
+      target_event: fire
+      reward: 100           # WTP = 0.05 × 100 = $5 (routine fire monitoring)
+      base_value: 5.0
+
+    - name: flood_hi
+      target_event: flood
+      reward: 112           # WTP = 0.08 × 112 = ~$9 (high-urgency flood response)
+      base_value: 9.0
+
+    - name: flood_lo
+      target_event: flood
+      reward: 50            # WTP = 0.08 × 50 = $4 (routine flood watch)
+      base_value: 4.0
+
+    - name: ship_hi
+      target_event: ship
+      reward: 58            # WTP = 0.12 × 58 = ~$7 (AIS gap detection)
+      base_value: 7.0
+
+    - name: ship_lo
+      target_event: ship
+      reward: 25            # WTP = 0.12 × 25 = $3 (routine maritime patrol)
+      base_value: 3.0
+
+    - name: monitor_hi
+      target_event: other_anomaly
+      reward: 30            # WTP = 0.10 × 30 = $3 (anomaly alert)
+      base_value: 3.0
+
+    - name: monitor_lo
+      target_event: other_anomaly
+      reward: 10            # WTP = 0.10 × 10 = $1 (broadest sweep — first to drop)
+      base_value: 1.0

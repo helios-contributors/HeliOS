@@ -1,0 +1,13 @@
+# Requirements for Jetson Orin Nano hardware evaluation scripts.
+# Install PyTorch via the NVIDIA Jetson wheel BEFORE running pip install:
+#   pip install --pre torch torchvision \
+#     --index-url https://developer.download.nvidia.com/compute/redist/jp/v60/pytorch/
+#
+# Then install these:
+numpy>=1.24
+h5py>=3.8
+pyyaml>=6.0
+tqdm>=4.65
+matplotlib>=3.7   # for on-device plotting (optional)
+scikit-learn>=1.2 # for AUROC / classification metrics
+Pillow>=9.5       # image loading for trace replay

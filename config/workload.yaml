@@ -1,0 +1,41 @@
+workload:
+  mode: synthetic  # "synthetic" (default, uniform random content) or "fmow" (category-conditioned)
+  event_rate: 1.50  # Events per satellite per second (1.5x oversubscribes 2.0 GFLOPs compute; creates ~33% scarcity)
+  anomaly_fraction: 0.05  # Legacy (unused — content_probabilities used instead)
+
+  # Random content assignment probabilities (independent draws per image)
+  content_probabilities:
+    fire: 0.05
+    flood: 0.08
+    ship: 0.12
+    other_anomaly: 0.10
+    # Probability of no event: 1 - P(any) ≈ 0.65
+
+  task_types:
+    - name: fire
+      target_event: fire
+      reward: 200           # $ reward for correct identification
+      base_value: 10.0      # WTP = P(fire) × reward = 0.05 × 200
+
+    - name: flood
+      target_event: flood
+      reward: 100
+      base_value: 8.0       # WTP = P(flood) × reward = 0.08 × 100
+
+    - name: ship
+      target_event: ship
+      reward: 50
+      base_value: 6.0       # WTP = P(ship) × reward = 0.12 × 50
+
+    - name: monitor
+      target_event: other_anomaly
+      reward: 20
+      base_value: 2.0       # WTP = P(other) × reward = 0.10 × 20
+
+  # fMoW mode settings (only used when mode: fmow)
+  fmow:
+    embeddings_path: data/processed/embeddings/fmow_embeddings.h5
+    metadata_path: null           # Optional: data/processed/fmow_metadata.h5 (for geo sampling)
+    category_map_path: config/fmow_category_map.yaml
+    geo_enabled: false            # Enable geographic image-to-satellite matching
+    geo_resolution_deg: 5.0       # Grid cell size in degrees

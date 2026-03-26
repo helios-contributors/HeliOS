@@ -1,0 +1,14 @@
+constellation:
+  num_satellites: 143
+  num_planes: 13
+  sats_per_plane: 11
+  altitude_km: 500
+  inclination_deg: 97.5  # Sun-synchronous orbit
+
+  # ISL parameters
+  isl_max_range_km: 5000
+  isl_max_neighbors: 4
+  isl_bandwidth_mbps: 200
+
+  # Orbital period ~95 minutes at 500km
+  period_minutes: 94.6

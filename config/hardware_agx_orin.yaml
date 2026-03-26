@@ -1,0 +1,34 @@
+# Hardware profile: NVIDIA Jetson AGX Orin (275 TOPS)
+# Reference platform for the primary simulation experiments.
+# Specs: 275 TOPS INT8, ~60W TDP (GPU+CPU), 32GB LPDDR5
+# ComputeModel values taken from Jetson AGX Orin developer kit measurements.
+
+hardware:
+  battery:
+    capacity_wh: 100          # Satellite battery (constant across hardware profiles)
+    initial_soc: 0.80
+    critical_soc: 0.15
+    safe_soc: 0.40
+
+  solar:
+    area_m2: 0.6              # Satellite solar panel (constant)
+    efficiency: 0.30
+    max_power_w: 120
+
+  thermal:
+    nominal_temp_c: 60        # Satellite thermal envelope (constant)
+    max_temp_c: 85
+    ambient_temp_c: 20
+    thermal_mass: 50
+
+  compute:
+    max_tops: 275             # Jetson AGX Orin (INT8)
+    # Idle: satellite bus (~20W avionics/ADCS/comms) + AGX Orin idle (~10W)
+    idle_power_w: 30
+    # Max: satellite bus + AGX Orin GPU under full inference load (~40W)
+    max_power_w: 40
+
+  # Sustained FLOP throughput for auction compute-budget constraint.
+  # Set so that 1.5 arrivals/s × 1.8 GFLOPs/image = 2.7 GFLOPs demand
+  # vs 2.0 GFLOPs budget → ~33% oversubscription → meaningful compute scarcity.
+  compute_rate_gflops_per_sec: 2.0

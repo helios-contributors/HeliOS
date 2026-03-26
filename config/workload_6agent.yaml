@@ -1,0 +1,43 @@
+workload:
+  mode: synthetic
+  # 2.0 events/sat/s × 1.8 GFLOPs/image = 3.6G demand vs 2.0G budget → ~44% drop rate
+  # (baseline: 1.5/s → 33% drop). More competition; 6 agents share backbone.
+  event_rate: 2.0
+  anomaly_fraction: 0.05  # Legacy (unused)
+
+  content_probabilities:
+    fire: 0.05
+    flood: 0.08
+    ship: 0.12
+    other_anomaly: 0.10
+
+  task_types:
+    - name: fire
+      target_event: fire
+      reward: 200           # WTP = P(fire) × reward = 0.05 × 200 = $10
+      base_value: 10.0
+
+    - name: flood
+      target_event: flood
+      reward: 100           # WTP = 0.08 × 100 = $8
+      base_value: 8.0
+
+    - name: ship_hi
+      target_event: ship
+      reward: 50            # WTP = 0.12 × 50 = $6 (high-urgency ship detection)
+      base_value: 6.0
+
+    - name: ship_lo
+      target_event: ship
+      reward: 25            # WTP = 0.12 × 25 = $3 (routine ship patrol)
+      base_value: 3.0
+
+    - name: monitor
+      target_event: other_anomaly
+      reward: 20            # WTP = 0.10 × 20 = $2
+      base_value: 2.0
+
+    - name: monitor_broad
+      target_event: other_anomaly
+      reward: 10            # WTP = 0.10 × 10 = $1 (cheapest tier — first to drop)
+      base_value: 1.0

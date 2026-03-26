@@ -1,0 +1,50 @@
+# Debug configuration
+# Set flags to true to enable specific debug traces
+
+debug:
+  # Auction system debugging
+  auction:
+    enabled: false
+    log_bids: false           # Log all bid submissions
+    log_clearing: false       # Log market clearing results
+    log_winners: false        # Log winning bids detail
+    log_losers: false         # Log losing bids detail
+
+  # Pricing engine debugging
+  pricing:
+    enabled: false
+    log_spot_price: false     # Log spot price calculations
+    log_factors: false        # Log battery/thermal/queue factors
+
+  # Workload generation debugging
+  workload:
+    enabled: false
+    log_events: false         # Log generated workload events
+    log_anomalies: false      # Log anomaly detection
+
+  # System execution debugging
+  execution:
+    enabled: false
+    log_static: false         # Log static system decisions
+    log_priority: false       # Log priority system decisions
+    log_nexus: false          # Log Nexus system decisions
+
+  # Hardware debugging
+  hardware:
+    enabled: false
+    log_battery: false        # Log battery state changes
+    log_thermal: false        # Log thermal updates
+    log_solar: false          # Log solar power generation
+
+  # ISL and arbitrage debugging
+  network:
+    enabled: false
+    log_isl_topology: false   # Log ISL connections
+    log_arbitrage: false      # Log arbitrage decisions
+    log_price_broadcast: false # Log price broadcasts
+
+  # Performance metrics
+  performance:
+    enabled: false
+    log_step_timing: false    # Log time per simulation step
+    log_memory_usage: false   # Log memory consumption

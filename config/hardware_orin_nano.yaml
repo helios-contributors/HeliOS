@@ -1,0 +1,40 @@
+# Hardware profile: NVIDIA Jetson Orin Nano 8GB (40 TOPS)
+# Resource-constrained platform representative of CubeSat-class edge processors.
+# Specs: 40 TOPS INT8, ~10W total TDP, 8GB LPDDR5 @ 68 GB/s
+#
+# Key differences from AGX Orin:
+#   Compute: 40 TOPS vs 275 TOPS (6.9x less)
+#   Power:   ~10W total SoC vs ~60W (6x less)
+#   Result:  Higher compute oversubscription (~85%) → selection quality dominates
+#            Lower battery stress → ISL activates less frequently
+
+hardware:
+  battery:
+    capacity_wh: 100          # Satellite battery (constant across hardware profiles)
+    initial_soc: 0.80
+    critical_soc: 0.15
+    safe_soc: 0.40
+
+  solar:
+    area_m2: 0.6              # Satellite solar panel (constant)
+    efficiency: 0.30
+    max_power_w: 120
+
+  thermal:
+    nominal_temp_c: 60        # Satellite thermal envelope (constant)
+    max_temp_c: 85
+    ambient_temp_c: 20
+    thermal_mass: 50
+
+  compute:
+    max_tops: 40              # Jetson Orin Nano 8GB (INT8)
+    # Idle: satellite bus (~20W) + Orin Nano idle (~5W)
+    idle_power_w: 25
+    # Max: satellite bus + Orin Nano GPU under full inference load (~10W)
+    max_power_w: 30
+
+  # Compute budget scales with TOPS ratio: 40/275 × 2.0 ≈ 0.29 GFLOPs/s.
+  # At 1.5 arrivals/s × 1.8 GFLOPs/image = 2.7 GFLOPs demand vs 0.29 GFLOPs/s budget
+  # → ~85% compute oversubscription. Under extreme scarcity, Nexus selection quality
+  # (choosing highest-WTP images to execute) matters even more than on AGX Orin.
+  compute_rate_gflops_per_sec: 0.29

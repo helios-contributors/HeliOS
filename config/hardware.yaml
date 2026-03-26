@@ -1,0 +1,22 @@
+hardware:
+  battery:
+    capacity_wh: 100
+    initial_soc: 0.80
+    critical_soc: 0.15
+    safe_soc: 0.40
+
+  solar:
+    area_m2: 0.6
+    efficiency: 0.30
+    max_power_w: 120
+
+  thermal:
+    nominal_temp_c: 60
+    max_temp_c: 85
+    ambient_temp_c: 20
+    thermal_mass: 50
+
+  compute:
+    max_tops: 275
+    idle_power_w: 30
+    max_power_w: 40

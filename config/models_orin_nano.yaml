@@ -1,0 +1,107 @@
+# Multi-Model Framework — Jetson Orin Nano 8GB (40 TOPS) calibration
+# Based on EfficientNet family scaled to Orin Nano performance envelope.
+#
+# Latency scaling: Orin Nano (40 TOPS) vs AGX Orin (275 TOPS) ≈ 6.9x slower.
+#   AGX Orin heavy: 2.3s → Orin Nano heavy: ~16s (rounded to 15s for clean steps)
+#   Standard: 1.3s → ~9s.  Light: 0.5s → ~3.5s.
+#
+# Power scaling: Orin Nano total TDP ~10W.
+#   GPU portion during inference: ~4-6W above idle baseline.
+#   Per-agent increment (4 agents sharing the GPU): ~1-2W each.
+#   NOTE: idle_power_w in hardware config already includes satellite bus power.
+#         power_w here is the additional GPU draw per agent-task above idle.
+#
+# Accuracy: unchanged (architecture is the same; accuracy is model-intrinsic).
+#
+# Thermal note: Orin Nano throttles at ~80°C die temp. The simulation's thermal
+# model (nominal_temp_c=60, max_temp_c=85) remains appropriate.
+
+models:
+  fire:
+    heavy:
+      accuracy: 0.92
+      architecture: EfficientNet-B3
+      compute_gflops: 1.8
+      duration_s: 15.0
+      energy_wh: 0.0083333
+      power_w: 2.0
+    light:
+      accuracy: 0.82
+      architecture: EfficientNet-B0
+      compute_gflops: 0.39
+      duration_s: 3.5
+      energy_wh: 0.0007778
+      power_w: 0.8
+    standard:
+      accuracy: 0.88
+      architecture: EfficientNet-B2
+      compute_gflops: 1.0
+      duration_s: 9.0
+      energy_wh: 0.0035
+      power_w: 1.4
+  flood:
+    heavy:
+      accuracy: 0.93
+      architecture: EfficientNet-B3
+      compute_gflops: 1.8
+      duration_s: 15.0
+      energy_wh: 0.0083333
+      power_w: 2.0
+    light:
+      accuracy: 0.84
+      architecture: EfficientNet-B0
+      compute_gflops: 0.39
+      duration_s: 3.5
+      energy_wh: 0.0007778
+      power_w: 0.8
+    standard:
+      accuracy: 0.89
+      architecture: EfficientNet-B2
+      compute_gflops: 1.0
+      duration_s: 9.0
+      energy_wh: 0.0035
+      power_w: 1.4
+  monitor:
+    heavy:
+      accuracy: 0.91
+      architecture: EfficientNet-B3
+      compute_gflops: 1.8
+      duration_s: 15.0
+      energy_wh: 0.0083333
+      power_w: 2.0
+    light:
+      accuracy: 0.83
+      architecture: EfficientNet-B0
+      compute_gflops: 0.39
+      duration_s: 3.5
+      energy_wh: 0.0007778
+      power_w: 0.8
+    standard:
+      accuracy: 0.87
+      architecture: EfficientNet-B2
+      compute_gflops: 1.0
+      duration_s: 9.0
+      energy_wh: 0.0035
+      power_w: 1.4
+  ship:
+    heavy:
+      accuracy: 0.94
+      architecture: EfficientNet-B3
+      compute_gflops: 1.8
+      duration_s: 15.0
+      energy_wh: 0.0083333
+      power_w: 2.0
+    light:
+      accuracy: 0.85
+      architecture: EfficientNet-B0
+      compute_gflops: 0.39
+      duration_s: 3.5
+      energy_wh: 0.0007778
+      power_w: 0.8
+    standard:
+      accuracy: 0.9
+      architecture: EfficientNet-B2
+      compute_gflops: 1.0
+      duration_s: 9.0
+      energy_wh: 0.0035
+      power_w: 1.4

@@ -1,0 +1,23 @@
+market:
+  pricing:
+    base_price: 1.4
+    beta: 0.001             # Battery sensitivity — gentle barrier; spot exceeds fire WTP only at SoC<0.167
+    lambda_thermal: 0.02    # Thermal sensitivity (gentle)
+    gamma_queue: 0.01       # Queue sensitivity (image-count depth; 0.15 was bid-count causing monitor starvation)
+    safe_soc: 0.35          # f_batt activates below 35% SoC
+    nominal_temp: 50        # Midpoint — realistic
+    max_price: 1000.0       # Cap to prevent numerical blowup near critical SoC
+
+  arbitrage:
+    link_cost_factor: 0.05  # 5% of local price — ISL requires meaningful price differential
+    latency_penalty: 0.10   # $0.10 flat latency cost — ISL only fires during eclipse stress
+
+  deferred:
+    ttl_seconds: 300
+    boost_factor: 0  # Disabled: age boost caused monitor negative profit (pays full spot_price, not effective_spot)
+
+  flat_price:
+    base_price: 2.0  # Constant spot price for flat-price baseline
+
+  entropy:
+    alpha_entropy: 0.1  # Entropy modulation strength (10% boost at max entropy)

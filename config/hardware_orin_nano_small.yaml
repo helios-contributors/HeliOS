@@ -1,0 +1,63 @@
+# Hardware profile: NVIDIA Jetson Orin Nano 8GB on a small-satellite (6U CubeSat) platform.
+#
+# Motivation: the standard orin_nano profile uses the same 100 Wh / 120 W solar bus as
+# the AGX Orin constellation, which keeps SoC near 100% because Orin Nano's task power
+# (4 agents × 2 W = 8 W) is tiny relative to the large solar panel.  In that regime
+# battery economics never activate and ISL/dropout cannot differentiate systems.
+#
+# This profile represents a cost-optimised 6U CubeSat designed around the Orin Nano:
+#   Bus power  : 11 W (ADCS + comms + avionics) + 4 W Orin Nano idle = 15 W total idle
+#   Solar      : ~0.25 m² deployable wing, max_power_w=35 W (panel degrades + margin)
+#   Battery    : 50 Wh Li-ion (two 25 Wh packs in parallel)
+#
+# IMPORTANT: max_power_w caps solar BEFORE angle reduction.
+# Raw power = solar_constant × area × efficiency × cos(angle)
+#           = 1361 × 0.25 × 0.30 × cos(angle) = 102.1 × cos(angle) W
+# For sun angles in [20°, 60°]: raw ≥ 51 W → ALWAYS capped at max_power_w.
+# So orbit-average solar = max_power_w × (1 − eclipse_fraction):
+#   At typical eclipse_fraction=0.37: orbit_avg = 35 × 0.63 = 22.1 W
+#
+# Power balance (per hour, eclipse_fraction=0.37):
+#   Sunlit (63%):  net = (35 − 31) W × 0.95 charge_eff → +2.4 Wh/h charged
+#   Eclipse (37%): net = −31 W / 0.98 discharge_eff → −11.7 Wh/h drawn
+#   Net while processing: −9.3 Wh/h → critical (15%) reached in ~3.5 h (~2.2 orbits)
+#
+#   Idle only (all agents priced out, 15 W draw):
+#   Sunlit:  (35 − 15) × 0.95 → +12.0 Wh/h; Eclipse: −15/0.98 → −5.7 Wh/h
+#   Net idle: +6.3 Wh/h → recovers from critical to safe_soc (12.5 Wh) in ~2 h (~1.3 orbits)
+#
+#   Total cycle: drain ~3.5 h, recover ~2 h = ~5.5 h/cycle → ~13 cycles per 72 h run.
+#   ISL activates during eclipse stress; staggered dropout protects battery near critical.
+#   This regime matches AGX Orin qualitatively, with smaller absolute values.
+#
+# NOTE: Previous values caused no draining:
+#   60 W solar → break-even at active draw (60 × 0.63 ≈ 38 W ≈ 23 W load + margin)
+#   50 W solar → orbit_avg = 50 × 0.63 = 31.5 W barely exceeds 31 W load → net +0.5 W
+#     Result: SoC rose to 90%, ISL never fired, staggered dropout inactive.
+#   35 W solar → orbit_avg = 22.1 W < 31 W load → clear negative net → cycling works.
+
+hardware:
+  battery:
+    capacity_wh: 50
+    initial_soc: 0.80
+    critical_soc: 0.15
+    safe_soc: 0.40
+
+  solar:
+    area_m2: 0.25
+    efficiency: 0.30
+    max_power_w: 35
+
+  thermal:
+    nominal_temp_c: 50
+    max_temp_c: 70
+    ambient_temp_c: 20
+    thermal_mass: 25
+
+  compute:
+    max_tops: 40              # Jetson Orin Nano 8GB (INT8) — unchanged
+    idle_power_w: 15          # 11 W CubeSat bus + 4 W Orin Nano idle
+    max_power_w: 23           # idle + 4 agents × 2 W task
+
+  # Same compute throughput as orin_nano — processor is identical.
+  compute_rate_gflops_per_sec: 0.29

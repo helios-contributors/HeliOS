@@ -1,0 +1,106 @@
+workload:
+  mode: synthetic
+  # 4.0 events/sat/s × 1.8 GFLOPs/image = 7.2G demand vs 2.0G budget → ~72% drop rate
+  # 16 agents across 4 categories × 4 urgency tiers; WTP range $15 → $0.50.
+  # High market pressure: staggered price dropout reveals full Nexus value hierarchy.
+  event_rate: 4.0
+  anomaly_fraction: 0.05  # Legacy (unused)
+
+  content_probabilities:
+    fire: 0.05
+    flood: 0.08
+    ship: 0.12
+    other_anomaly: 0.10
+
+  task_types:
+    # --- Fire detection: 4 urgency tiers (p=0.05) ---
+    - name: fire_t4
+      target_event: fire
+      reward: 300           # WTP = 0.05 × 300 = $15 (critical fire response)
+      base_value: 15.0
+
+    - name: fire_t3
+      target_event: fire
+      reward: 200           # WTP = 0.05 × 200 = $10 (high-urgency)
+      base_value: 10.0
+
+    - name: fire_t2
+      target_event: fire
+      reward: 100           # WTP = 0.05 × 100 = $5 (routine fire watch)
+      base_value: 5.0
+
+    - name: fire_t1
+      target_event: fire
+      reward: 40            # WTP = 0.05 × 40 = $2 (background fire logging)
+      base_value: 2.0
+
+    # --- Flood detection: 4 urgency tiers (p=0.08) ---
+    - name: flood_t4
+      target_event: flood
+      reward: 150           # WTP = 0.08 × 150 = $12 (critical flood alert)
+      base_value: 12.0
+
+    - name: flood_t3
+      target_event: flood
+      reward: 100           # WTP = 0.08 × 100 = $8 (high-urgency)
+      base_value: 8.0
+
+    - name: flood_t2
+      target_event: flood
+      reward: 50            # WTP = 0.08 × 50 = $4 (routine flood watch)
+      base_value: 4.0
+
+    - name: flood_t1
+      target_event: flood
+      reward: 25            # WTP = 0.08 × 25 = $2 (background flood logging)
+      base_value: 2.0
+
+    # --- Ship detection: 4 urgency tiers (p=0.12) ---
+    - name: ship_t4
+      target_event: ship
+      reward: 83            # WTP = 0.12 × 83 = ~$10 (AIS gap / illicit vessel)
+      base_value: 10.0
+
+    - name: ship_t3
+      target_event: ship
+      reward: 50            # WTP = 0.12 × 50 = $6 (high-urgency maritime)
+      base_value: 6.0
+
+    - name: ship_t2
+      target_event: ship
+      reward: 25            # WTP = 0.12 × 25 = $3 (routine patrol)
+      base_value: 3.0
+
+    - name: ship_t1
+      target_event: ship
+      reward: 12            # WTP = 0.12 × 12 = ~$1.5 (background maritime log)
+      base_value: 1.5
+
+    # --- Anomaly monitoring: 4 urgency tiers (p=0.10) ---
+    - name: monitor_t4
+      target_event: other_anomaly
+      reward: 50            # WTP = 0.10 × 50 = $5 (priority anomaly alert)
+      base_value: 5.0
+
+    - name: monitor_t3
+      target_event: other_anomaly
+      reward: 30            # WTP = 0.10 × 30 = $3 (standard anomaly)
+      base_value: 3.0
+
+    - name: monitor_t2
+      target_event: other_anomaly
+      reward: 20            # WTP = 0.10 × 20 = $2 (low-priority anomaly)
+      base_value: 2.0
+
+    - name: monitor_t1
+      target_event: other_anomaly
+      reward: 5             # WTP = 0.10 × 5 = $0.50 (broadest sweep, first to drop)
+      base_value: 0.5
+
+  # fMoW mode settings (only used when mode: fmow)
+  fmow:
+    embeddings_path: data/processed/embeddings/fmow_embeddings.h5
+    metadata_path: null
+    category_map_path: config/fmow_category_map.yaml
+    geo_enabled: false
+    geo_resolution_deg: 5.0
