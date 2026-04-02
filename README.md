@@ -1,4 +1,4 @@
-# Helios: Market-Driven Autonomy for Satellite Edge Computing
+# Equinox: Market-Driven Autonomy for Satellite Edge Computing
 
 A simulation framework for evaluating economic coordination mechanisms in satellite constellations. Compares five resource allocation systems across 143 satellites with full orbital mechanics, hardware models, and workload generation.
 
@@ -8,15 +8,15 @@ A simulation framework for evaluating economic coordination mechanisms in satell
 - **Priority-Queue**: Three-tier priority heaps (critical/high/low) with selective task shedding
 - **ESA**: Lyapunov drift-plus-penalty scheduler (Huang & Neely 2013) — balances reward and energy via a virtual energy queue
 - **Phoenix**: Eclipse-aware binary ISL offloading (Liu et al. INFOCOM 2024) — routes to sunlit neighbors during eclipse or low SoC
-- **Nexus**: Market-driven economic runtime with dynamic pricing, auctions, and ISL arbitrage
+- **Equinox**: Market-driven economic runtime with dynamic pricing, auctions, and ISL arbitrage
 
 ## Quick Start
 
 ```bash
 # Setup
-python -m venv helios_env
-helios_env\Scripts\activate          # Windows
-source helios_env/bin/activate       # Linux/Mac
+python -m venv equinox_env
+equinox_env\Scripts\activate          # Windows
+source equinox_env/bin/activate       # Linux/Mac
 pip install -r requirements.txt
 
 # Generate data
@@ -33,7 +33,7 @@ python scripts/analyze.py
 ### CLI Options
 
 ```bash
-python scripts/04_run_simulation.py --dt 1 --duration 6 --systems nexus
+python scripts/04_run_simulation.py --dt 1 --duration 6 --systems equinox
 python scripts/04_run_simulation.py --mode fmow --embeddings /path/to/embeddings.h5
 ```
 
@@ -41,7 +41,7 @@ python scripts/04_run_simulation.py --mode fmow --embeddings /path/to/embeddings
 |------|---------|-------------|
 | `--dt` | 1.0 | Timestep in seconds |
 | `--duration` | 6.0 | Duration in hours |
-| `--systems` | static,priority,nexus | Comma-separated systems (`static`, `priority`, `esa`, `phoenix`, `nexus`) |
+| `--systems` | static,priority,equinox | Comma-separated systems (`static`, `priority`, `esa`, `phoenix`, `equinox`) |
 | `--mode` | from config | `synthetic` or `fmow` |
 | `--embeddings` | from config | Path to embeddings HDF5 |
 
@@ -86,7 +86,7 @@ python scripts/extract_fmow_metadata.py --fmow-dir /path/to/fmow --embeddings /p
 ## Project Structure
 
 ```
-Helios/
+Equinox/
 ├── config/
 │   ├── constellation.yaml       # 143 sats, 13 planes, 500km
 │   ├── hardware.yaml            # Battery 100Wh, solar, thermal, compute
@@ -100,7 +100,7 @@ Helios/
 │   ├── hardware/                # Battery, solar, thermal, compute models
 │   ├── economics/               # Pricing, bidding, auction, arbitrage
 │   ├── workload/                # Synthetic + fMoW workload generators
-│   ├── systems/                 # Nexus, Static-Query, Priority-Queue, ESA, Phoenix
+│   ├── systems/                 # Equinox, Static-Query, Priority-Queue, ESA, Phoenix
 │   └── metrics/                 # HDF5 logging
 │
 ├── scripts/
@@ -114,7 +114,7 @@ Helios/
 │   ├── test_hardware.py
 │   ├── test_economics.py
 │   ├── test_auction.py
-│   ├── test_nexus.py
+│   ├── test_equinox.py
 │   ├── test_integration.py
 │   └── test_fmow_workload.py
 │
@@ -131,10 +131,10 @@ Helios/
 ## Testing
 
 ```bash
-./helios_env/Scripts/python.exe -m pytest tests/ -v
+./equinox_env/Scripts/python.exe -m pytest tests/ -v
 ```
 
-67 tests covering hardware models, economic mechanisms, auction clearing, Nexus runtime, end-to-end integration, and fMoW workload generation.
+67 tests covering hardware models, economic mechanisms, auction clearing, Equinox runtime, end-to-end integration, and fMoW workload generation.
 
 ## Performance
 
